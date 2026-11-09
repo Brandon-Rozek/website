@@ -7,7 +7,7 @@
     {{ $posts := where site.RegularPages "Type" "blog" }}
     <!-- First Blog post -->
     {{ range last 1 $posts }}
-      {{ $numYears := div (sub now.Unix .Date.Unix) 31536000 }}
+      {{ $numYears := partial "years-since.html" .Date }}
       {{ $firstDate := .Date.Format "January 2, 2006"}}
       {{ $scratch.Set "firstDate" $firstDate}}
       {{ $scratch.Set "numYears" $numYears }}

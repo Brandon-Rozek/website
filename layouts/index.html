@@ -56,12 +56,7 @@
 
       {{ $items := (where site.RegularPages "Type" "observations").ByDate }}
       {{ range last 1 $items }}
-        {{ $name := "" }}
-        {{ if (ne .Params.taxon.preferred_common_name "") }}
-            {{ $name = .Params.taxon.preferred_common_name }}
-        {{ else }}
-            {{ $name = .Params.taxon.name }}
-        {{ end }}
+        {{ $name := partial "observation-name.html" .Params.taxon }}
         <p><strong>Nature Observation: </strong><a href="{{ .Params.uri }}">{{ title $name }}</a></p>
       {{ end }}
 
