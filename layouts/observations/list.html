@@ -16,7 +16,7 @@
     {{ range $index, $value := .Pages.GroupByDate $listPageDateFormat }}
     {{ range .Pages }}
       {{ $dataJ := dict "created_at" .Date
-                        "url" .Params.syndication
+                        "url" .Params.uri
                         "quality_grade" .Params.quality_grade
                         "place_guess" .Params.place_guess
                         "photos" .Params.photos
@@ -24,7 +24,6 @@
       }}
 
       {{ .Scratch.Set "obs" $dataJ }}
-      {{ .Scratch.Set "obs_url" .Permalink }}
       {{ partial "external/inat.html" . }}
     {{ end }}
     {{ end }}
