@@ -2,7 +2,7 @@
     "id": "{{ .Params.url }}",
     "url": "{{ .Params.url }}",
     "title": {{ .Title | jsonify }},
-    "authors": ["{{ .Params.author }}"],
+    "authors": [{ "name": {{ .Params.author | jsonify }} }],
     {{ $pre := "<p><strong>Brandon's Comment:</strong></p>" }}
     {{ $content := .Content  }}
     {{ $combined := printf "%s%s" $pre $content}}
