@@ -17,6 +17,7 @@ fi
 # Check that relevant command exist
 if ! command -v magick > /dev/null; then
     echo "Command magick from imagemagick not found. Exiting..."
+    exit 1
 fi
 
 IMAGE_FILE="$1"

@@ -26,9 +26,11 @@ fi
 # Check that relevant commands exist
 if ! command -v magick > /dev/null; then
     echo "Command magick not found. Exiting..."
+    exit 1
 fi
 if ! command -v jpegoptim > /dev/null; then
     echo "Command jpegoptim not found. Exiting..."
+    exit 1
 fi
 
 cp "$1" "$1.bak"
