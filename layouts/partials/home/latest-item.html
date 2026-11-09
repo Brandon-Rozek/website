@@ -1,5 +1,5 @@
 {{- /*
-  Usage: partial "latest-item.html" (dict "type" "blog" "label" "Blog Post:" "link" "permalink")
+  Usage: partial "home/latest-item.html" (dict "type" "blog" "label" "Blog Post:" "link" "permalink")
   Renders a "Latest Updates" line for the newest page of the given type.
   link: "permalink" (default), or the name of a page param holding the URL (e.g. "url", "uri").
 */ -}}
@@ -9,6 +9,6 @@
   {{- $href := .Permalink -}}
   {{- if ne $link "permalink" }}{{ $href = index .Params $link }}{{ end -}}
   {{- $title := .Title -}}
-  {{- with .Params.taxon }}{{ $title = title (partial "observation-name.html" .) }}{{ end }}
+  {{- with .Params.taxon }}{{ $title = title (partial "func/observation-name.html" .) }}{{ end }}
         <p><strong>{{ $label }} </strong><a href="{{ $href }}">{{ $title }}</a></p>
 {{- end -}}

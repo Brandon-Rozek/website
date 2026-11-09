@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-  {{- partial "head.html" . -}}
+  {{- partial "page/head.html" . -}}
 <body>
   <main class="main-home" style="display: flex; justify-content: space-around; flex-wrap: wrap; max-width: calc(100vw - 10px)">
     <div class="h-card">
       <!-- avator -->
       <div class="avatar">
         {{ $profile_width := 250 }}
-        {{ $profile_image := partial "avatar-image.html" $profile_width }}
+        {{ $profile_image := partial "func/avatar-image.html" $profile_width }}
         <img class="avatarMask u-photo" width="{{ $profile_width }}" height="{{ $profile_width }}" src="{{ $profile_image.Permalink }}" alt="Photo of {{ .Site.Params.Author }}">
         <!-- <img src="{{ .Site.BaseURL }}img/avatar-border.svg" alt="Photo of {{ .Site.Params.Author }}"> -->
       </div>
@@ -32,31 +32,31 @@
 
       <h2>Latest Updates</h2>
 
-      {{ partial "latest-item.html" (dict "type" "blog" "label" "Blog Post:") }}
+      {{ partial "home/latest-item.html" (dict "type" "blog" "label" "Blog Post:") }}
 
-      {{ partial "latest-item.html" (dict "type" "paper" "label" "Publication:") }}
+      {{ partial "home/latest-item.html" (dict "type" "paper" "label" "Publication:") }}
 
-      {{ partial "latest-item.html" (dict "type" "tracks" "label" "Recorded Walk:") }}
+      {{ partial "home/latest-item.html" (dict "type" "tracks" "label" "Recorded Walk:") }}
 
 
-      {{ $data := partial "fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&format=json&list=usercontribs&ucuser=BrandonRozek&uclimit=1" }}
+      {{ $data := partial "func/fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&format=json&list=usercontribs&ucuser=BrandonRozek&uclimit=1" }}
       {{ range first 1 $data.query.usercontribs }}
         <p><strong>Last Wikipedia Edit: </strong><a href="https://en.wikipedia.org/?curid={{ .pageid }}">{{ .title }}</a></p>
       {{ end }}
 
 
-      {{ partial "latest-item.html" (dict "type" "observations" "label" "Nature Observation:" "link" "uri") }}
+      {{ partial "home/latest-item.html" (dict "type" "observations" "label" "Nature Observation:" "link" "uri") }}
 
 
-      {{ partial "latest-item.html" (dict "type" "menu" "label" "Recipe:") }}
+      {{ partial "home/latest-item.html" (dict "type" "menu" "label" "Recipe:") }}
 
-      {{ partial "latest-item.html" (dict "type" "postroll" "label" "Last Postroll:" "link" "url") }}
+      {{ partial "home/latest-item.html" (dict "type" "postroll" "label" "Last Postroll:" "link" "url") }}
 
 
 
     </div>
   </main>
-  {{ partial "footer.html" . -}}
+  {{ partial "page/footer.html" . -}}
   <script type="application/ld+json">
     {
       "@context": "http://schema.org",

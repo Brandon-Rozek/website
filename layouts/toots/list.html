@@ -1,8 +1,8 @@
 {{ define "main"}}
-  {{ partial "header.html" . }}
+  {{ partial "page/header.html" . }}
   <main>
     <style>main { text-align: left; }</style>
-    {{ partial "search.html" . }}
+    {{ partial "list/search.html" . }}
     {{ .Content }}
     {{ range .Pages }}
       {{ $dataJ := dict "account" .Params.account
@@ -19,7 +19,7 @@
       }}
 
       {{ .Scratch.Set "toot" $dataJ }}
-      {{ partial "external/toot.html" . }}
+      {{ partial "embed/toot.html" . }}
     {{ end }}
   </main>
 {{ end }}

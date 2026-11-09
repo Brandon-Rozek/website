@@ -4,6 +4,6 @@
   <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
   <dc:creator>{{ .Params.author }}</dc:creator>
   <guid>{{ with .Params.url }}{{ . }}{{ else }}{{ .Permalink }}{{ end }}</guid>
-  {{ printf `<description><![CDATA[%s]]></description>` (partial "postroll-comment.html" .Summary) | safeHTML }}
-  {{ printf `<content:encoded><![CDATA[%s]]></content:encoded>` (partial "postroll-comment.html" .Content) | safeHTML }}
+  {{ printf `<description><![CDATA[%s]]></description>` (partial "feed/postroll-comment.html" .Summary) | safeHTML }}
+  {{ printf `<content:encoded><![CDATA[%s]]></content:encoded>` (partial "feed/postroll-comment.html" .Content) | safeHTML }}
 </item>

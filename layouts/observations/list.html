@@ -1,5 +1,5 @@
 {{ define "main"}}
-  {{ partial "header.html" . }}
+  {{ partial "page/header.html" . }}
   <main>
     <style>main { text-align: left; }</style>
     {{ $posts := where site.RegularPages "Type" "observations" }}
@@ -22,7 +22,7 @@
       }}
 
       {{ .Scratch.Set "obs" $dataJ }}
-      {{ partial "external/inat.html" . }}
+      {{ partial "embed/inat.html" . }}
     {{ end }}
   </main>
 {{ end }}

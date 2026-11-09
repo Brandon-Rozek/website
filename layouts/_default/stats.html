@@ -1,13 +1,13 @@
 {{ define "main" }}
 <!-- Adapted from Luke Harris https://www.lkhrs.com/ -->
-{{ partial "header.html" . }}
+{{ partial "page/header.html" . }}
 <main class="container">
   <article class="row justify-content-center">
     {{ $scratch := newScratch }}
     {{ $posts := where site.RegularPages "Type" "blog" }}
     <!-- First Blog post -->
     {{ range last 1 $posts }}
-      {{ $numYears := partial "years-since.html" .Date }}
+      {{ $numYears := partial "func/years-since.html" .Date }}
       {{ $firstDate := .Date.Format "January 2, 2006"}}
       {{ $scratch.Set "firstDate" $firstDate}}
       {{ $scratch.Set "numYears" $numYears }}
@@ -81,7 +81,7 @@
         <tr>
           <td>Total Wikipedia Edits</td>
           <td>
-            {{ $data := partial "fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=BrandonRozek&usprop=editcount&format=json" }}
+            {{ $data := partial "func/fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=BrandonRozek&usprop=editcount&format=json" }}
             {{ range first 1 $data.query.users }}
             {{ .editcount }}
             {{ end }}
@@ -90,7 +90,7 @@
         <tr>
           <td>Total OpenStreetMap Edits</td>
           <td>
-            {{ $data := partial "fetch-json.html" "https://api.openstreetmap.org/api/0.6/user/16068861.json" }}
+            {{ $data := partial "func/fetch-json.html" "https://api.openstreetmap.org/api/0.6/user/16068861.json" }}
             {{ $data.user.changesets.count }}
           </td>
         </tr>

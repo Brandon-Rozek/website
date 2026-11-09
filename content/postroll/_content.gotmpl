@@ -1,5 +1,5 @@
 {{/* Get remote data. */}}
-{{ $items := partial "fetch-json.html" "https://api.brandonrozek.com/postroll" }}
+{{ $items := partial "func/fetch-json.html" "https://api.brandonrozek.com/postroll" }}
 
 {{ range $items.Ok }}
     {{ $content := dict "mediaType" "text/markdown" "value" .comment }}
