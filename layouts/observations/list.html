@@ -12,8 +12,6 @@
       </div>
     {{ end }}
     {{ .Content }}
-    {{ $listPageDateFormat := .Site.Params.listPageDateFormat | default "January, 2006"}}
-    {{ range $index, $value := .Pages.GroupByDate $listPageDateFormat }}
     {{ range .Pages }}
       {{ $dataJ := dict "created_at" .Date
                         "url" .Params.uri
@@ -25,7 +23,6 @@
 
       {{ .Scratch.Set "obs" $dataJ }}
       {{ partial "external/inat.html" . }}
-    {{ end }}
     {{ end }}
   </main>
 {{ end }}
