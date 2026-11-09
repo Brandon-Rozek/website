@@ -1,15 +1,5 @@
 {{/* Get remote data. */}}
-{{ $items := dict }}
-{{ $url := "https://api.brandonrozek.com/observations" }}
-{{ with try (resources.GetRemote $url ) }}
-  {{ with .Err }}
-    {{ errorf "Unable to get remote resource %s: %s" $url . }}
-  {{ else with .Value }}
-    {{ $items = . | transform.Unmarshal }}
-  {{ else }}
-    {{ errorf "Unable to get remote resource %s" $url }}
-  {{ end }}
-{{ end }}
+{{ $items := partial "fetch-json.html" "https://api.brandonrozek.com/observations" }}
 
 {{ range $items.observations }}
     {{ $dates := dict "date" (time.AsTime .created_at) }}
