@@ -32,20 +32,11 @@
 
       <h2>Latest Updates</h2>
 
-      {{ $items := (where site.RegularPages "Type" "blog").ByDate }}
-      {{ range last 1 $items }}
-        <p><strong>Blog Post: </strong><a href="{{ .Permalink }}">{{ .Title }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "blog" "label" "Blog Post:") }}
 
-      {{ $items := (where site.RegularPages "Type" "paper").ByDate }}
-      {{ range last 1 $items }}
-        <p><strong>Publication: </strong><a href="{{ .Permalink }}">{{ .Title }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "paper" "label" "Publication:") }}
 
-      {{ $items := (where site.RegularPages "Type" "tracks").ByDate }}
-      {{ range last 1 $items }}
-        <p><strong>Recorded Walk: </strong><a href="{{ .Permalink }}">{{ .Title }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "tracks" "label" "Recorded Walk:") }}
 
 
       {{ $data := partial "fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&format=json&list=usercontribs&ucuser=BrandonRozek&uclimit=1" }}
@@ -54,22 +45,12 @@
       {{ end }}
 
 
-      {{ $items := (where site.RegularPages "Type" "observations").ByDate }}
-      {{ range last 1 $items }}
-        {{ $name := partial "observation-name.html" .Params.taxon }}
-        <p><strong>Nature Observation: </strong><a href="{{ .Params.uri }}">{{ title $name }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "observations" "label" "Nature Observation:" "link" "uri") }}
 
 
-      {{ $items := (where site.RegularPages "Type" "menu").ByDate }}
-      {{ range last 1 $items }}
-        <p><strong>Recipe: </strong><a href="{{ .Permalink }}">{{ .Title }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "menu" "label" "Recipe:") }}
 
-      {{ $items := (where site.RegularPages "Type" "postroll").ByDate }}
-      {{ range last 1 $items }}
-        <p><strong>Last Postroll:  </strong><a href="{{ .Params.url }}">{{ .Title }}</a></p>
-      {{ end }}
+      {{ partial "latest-item.html" (dict "type" "postroll" "label" "Last Postroll:" "link" "url") }}
 
 
 
