@@ -26,6 +26,10 @@ mediaTypes = ['^application/json']
         "https://fosstodon.org/@brozek"
     ]
     warnPostOlderThanXYears = 2
+    webmentions = true
+
+[params.serviceWorker]
+    skipCache = ["/badges"]
 
 [services.rss]
   limit = 50
