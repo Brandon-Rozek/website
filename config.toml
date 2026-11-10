@@ -102,6 +102,12 @@ mediaTypes = ['^application/json']
     url = "/community/"
     weight = 40
 
+[[menu.footer]]
+    identifier = "support"
+    name = "Support"
+    url = "/support"
+    weight = 10
+
 [[menu.profile]]
     identifier = "email"
     name = "Email"
