@@ -41,7 +41,7 @@
 
       {{ $data := partial "func/fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&format=json&list=usercontribs&ucuser=BrandonRozek&uclimit=1" }}
       {{ range first 1 $data.query.usercontribs }}
-        <p><strong>Last Wikipedia Edit: </strong><a href="https://en.wikipedia.org/?curid={{ .pageid }}">{{ .title }}</a></p>
+        <p><strong>Last Wikipedia Edit: </strong><a href="https://en.wikipedia.org/?curid={{ .pageid | int }}">{{ .title }}</a></p>
       {{ end }}
 
 

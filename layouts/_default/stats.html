@@ -83,7 +83,7 @@
           <td>
             {{ $data := partial "func/fetch-json.html" "https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=BrandonRozek&usprop=editcount&format=json" }}
             {{ range first 1 $data.query.users }}
-            {{ .editcount }}
+            {{ .editcount | int }}
             {{ end }}
           </td>
         </tr>
@@ -91,7 +91,7 @@
           <td>Total OpenStreetMap Edits</td>
           <td>
             {{ $data := partial "func/fetch-json.html" "https://api.openstreetmap.org/api/0.6/user/16068861.json" }}
-            {{ $data.user.changesets.count }}
+            {{ $data.user.changesets.count | int }}
           </td>
         </tr>
 
