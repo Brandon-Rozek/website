@@ -39,11 +39,12 @@ passwd:
         - ssh-rsa AAAA...
       groups:
         - wheel
+        - sudo
 ```
 
 Where you replace the `ssh-rsa` line with your own SSH public key file.
 
-The `wheel` group allows that user to run commands with `sudo`, if you don't want that then you can remove that line. If you want to add a password, you'll need to generate a password hash using the following command:
+The `wheel`/`sudo` groups allows that user to run commands with `sudo`, if you don't want that then you can remove those lines. If you want to add a password, you'll need to generate a password hash using the following command:
 
 ```bash
 podman run -ti --rm quay.io/coreos/mkpasswd --method=yescrypt
