@@ -1,0 +1,18 @@
+<style>
+@media (min-width: 1600px) {
+  .birches {
+    position: sticky;
+    bottom: 0;
+    height: 256px;
+    margin-top: -256px;
+    background-color: var(--accent-color);
+    opacity: 0.45;
+    mask-image: url(/img/birches-left.svg), url(/img/birches-right.svg);
+    mask-position: left bottom, right bottom;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+}
+</style>
+
+<div class="birches noprint"></div>
